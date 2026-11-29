@@ -6,7 +6,7 @@
 
 | 岗位 | 服务名 | 它提供什么 |
 | --- | --- | --- |
-| 黑匣子 · Recorder | `replay` | `listSessions()`：会话、金额、节省、步骤 |
+| 黑匣子 · Recorder | `replay` | `list()`（= listSessions）、`summarize(sid)`：会话、金额、节省、步骤 |
 | 航油 · Fuel | `quota` | `snapshot()`：周期预算、已用、预测、到线动作 |
 | 机库 · Hangar | `vault` | `list()`：备份列表与最近一份 |
 
@@ -57,20 +57,22 @@ GET /dsh-skyport/api?summary=1
 ## 安装
 
 ```bash
-dsh plugin --profile web add @lingda-ai/dsh-plugin-skyport
+# 装完重启宿主即生效，不用手改 bundles（cordis.patch.yml 会自动组合）
+dsh plugin add @lingda-ai/dsh-plugin-skyport --profile <你的 profile>
 ```
+
+> 前提：profile 里已有宿主壳（`@deepseek-ai/dsh-base` + `dsh-acp-app` 或 `dsh-web-app`）。
 
 想看到完整数据，再装：
 
 ```bash
-dsh plugin --profile web add @lingda-ai/dsh-plugin-replay @lingda-ai/dsh-plugin-quota
-npx dsh-vault create     # 机库需要 CLI，装 @lingda-ai/dsh-plugin-vault
+dsh plugin add @lingda-ai/dsh-plugin-replay @lingda-ai/dsh-plugin-quota @lingda-ai/dsh-plugin-vault --profile <你的 profile>
 ```
 
 ## 测试
 
 ```bash
-npm test        # 13 项：聚合口径、缺失降级、提醒规则、HTTP 只读、客户端契约
+npm test        # 16 项：聚合口径、缺失降级、提醒规则、HTTP 只读、客户端契约
 npm run check   # 收录前自检
 npm run verify  # 真机：在 acp profile 里确认工具注册与面板契约
 ```
