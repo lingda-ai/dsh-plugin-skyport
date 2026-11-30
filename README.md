@@ -1,3 +1,6 @@
+> **本仓已合仓至 [lingda-ai/skyport-kit](https://github.com/lingda-ai/skyport-kit)**（2026-11-30）。
+> 后续开发与发版在合仓进行；本仓保留历史与已发布版本，不再更新。
+
 # 空港 · Skyport
 
 > 套件的驾驶舱：一屏回答"今天花得对吗、预算还剩多少、改坏了能不能退回"。
