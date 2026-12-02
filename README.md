@@ -64,15 +64,17 @@ GET /dsh-skyport/api?summary=1
 
 ```bash
 # 装完重启宿主即生效，不用手改 bundles（cordis.patch.yml 会自动组合）
-dsh plugin add @lingda-ai/dsh-plugin-skyport --profile <你的 profile>
+dsh plugin --profile web add @lingda-ai/dsh-plugin-skyport
 ```
+
+插件入口导出 `apply(ctx)`；装好之后在 DSH 的插件中心就能看到它的面板，卸载不影响宿主里其它插件。
 
 > 前提：profile 里已有宿主壳（`@deepseek-ai/dsh-base` + `dsh-acp-app` 或 `dsh-web-app`）。
 
 想看到完整数据，再装：
 
 ```bash
-dsh plugin add @lingda-ai/dsh-plugin-replay @lingda-ai/dsh-plugin-quota @lingda-ai/dsh-plugin-vault --profile <你的 profile>
+dsh plugin --profile web add @lingda-ai/dsh-plugin-replay @lingda-ai/dsh-plugin-quota @lingda-ai/dsh-plugin-vault
 ```
 
 ## 测试
