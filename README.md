@@ -1,10 +1,20 @@
-# 空港 · Skyport
+> **本仓已合仓至 [lingda-ai/skyport-kit](https://github.com/lingda-ai/skyport-kit)**（2026-11-30）。
+> 后续开发与发版在合仓进行；本仓保留历史与已发布版本，不再更新。
+> **收录声明 / Listing statement**：本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+> This project authorizes DSH Plugin (https://dsh-plugin.org/) to list this repository and display its plugin information.
+> 分类 / Category：UI 与体验（`interface`）
 
-本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+# 空港 Skyport · 套件驾驶舱
 
-This project authorizes DSH Plugin (https://dsh-plugin.org/) to list this repository and display its plugin information.
+> **空港套件 · Skyport Agent Ops**
+> 本包是套件里的「空港 Skyport」（总览）。套件给 Agent 工位一套治理组件：账本（成本）· 航油（预算）· 黑匣子（回放）· 塔台（值守）· 链路（审计归集）· 机库（回滚）· 空港（总览）；七件共用同一份价格表、同一套审计口径。
+> 一次装齐：`dsh plugin --profile web add @lingda-ai/dsh-plugin-skyport-kit`
+> **能力边界**：只读消费其他包的服务，自身不采集数据。
+>
+> 同套件：[账本](https://github.com/lingda-ai/dsh-plugin-ledger) · [航油](https://github.com/lingda-ai/dsh-plugin-quota) · [黑匣子](https://github.com/lingda-ai/dsh-plugin-replay) · [塔台](https://github.com/lingda-ai/dsh-plugin-tower) · [链路](https://github.com/lingda-ai/dsh-plugin-hublink) · [机库](https://github.com/lingda-ai/dsh-plugin-vault) · [空港](https://github.com/lingda-ai/dsh-plugin-skyport)
+>
+> *Suite: cost, budget, replay, watch, audit relay, rollback and one overview pane — one price table, one audit trail. Works standalone on one machine; cross-machine aggregation and central policy require the Hub console (via `hublink`).*
 
-分类 / Category：UI 与体验（`interface`）
 
 > 安装包：`@lingda-ai/dsh-plugin-skyport`
 > 发版归属：本仓是 npm 上 `@lingda-ai/dsh-plugin-skyport` 的归属仓库；日常开发与发版在合仓 [lingda-ai/skyport-kit](https://github.com/lingda-ai/skyport-kit/tree/main/packages/skyport) 进行，发版时自动同步到本仓。Issue 与 PR 请提到合仓。
