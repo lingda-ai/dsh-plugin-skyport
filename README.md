@@ -35,9 +35,9 @@
 
 ## 在 DSH Desktop 里长什么样
 
-![空港套件五个面板的位置](docs/assets/panel-map.png)
+![空港 · 今日总览](docs/assets/panel.png)
 
-> 布局示意：本插件是主区域「空港 · 驾驶舱」，三张指标卡加一条 7 天消耗线。真实渲染随版本与窗口宽度调整。
+> 真实渲染：今日 5 个会话 / ¥0.0124 / 预算用掉 0.2%，三个站点 online。实测环境：DeepSeek Harness 0.2.3-alpha.3 的 web profile + 本插件 0.1.x，完整记录见 [dsh-desktop/docs/verified-install.md](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/verified-install.md)。
 
 和它常一起装的是：[账本](https://github.com/lingda-ai/dsh-plugin-ledger)、[航油](https://github.com/lingda-ai/dsh-plugin-quota)、[机库](https://github.com/lingda-ai/dsh-plugin-vault)。想一次装齐就直接用元包 [空港套件](https://github.com/lingda-ai/dsh-plugin-skyport-kit)。
 
