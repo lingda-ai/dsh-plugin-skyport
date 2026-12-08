@@ -33,6 +33,14 @@
 
 任何一个没装，总览照样打开，对应卡片显示「未安装」。理由很实际：多数人会先装一件，而不是三件一起装；一个"必须全家桶才能启动"的面板，在第一次使用就会被卸载。
 
+## 在 DSH Desktop 里长什么样
+
+![空港套件五个面板的位置](docs/assets/panel-map.png)
+
+> 布局示意：本插件是主区域「空港 · 驾驶舱」，三张指标卡加一条 7 天消耗线。真实渲染随版本与窗口宽度调整。
+
+和它常一起装的是：[账本](https://github.com/lingda-ai/dsh-plugin-ledger)、[航油](https://github.com/lingda-ai/dsh-plugin-quota)、[机库](https://github.com/lingda-ai/dsh-plugin-vault)。想一次装齐就直接用元包 [空港套件](https://github.com/lingda-ai/dsh-plugin-skyport-kit)。
+
 ## 为什么总览不自己算钱
 
 这是本插件唯一的设计红线：**金额只信航油，会话只信黑匣子，备份只信机库**。
