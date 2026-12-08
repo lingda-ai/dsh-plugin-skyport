@@ -114,6 +114,11 @@ npm run verify  # 真机：在 acp profile 里确认工具注册与面板契约
 - **损坏的备份不能当"最近一份"**：`latest` 必须指向一个真能用的退回点。
 - **未知金额不摊进合计**：只计 `unknown` 计数，不让估算值污染总额。
 
+## 装不上？进群
+
+- 微信搜一搜公众号 **「灵搭AI」**，关注后回复 **「群」** 拿入群方式（公众号码是静态码，不会过期）
+- 用法问题请开 [Discussions](https://github.com/lingda-ai/dsh-desktop/discussions)，答案能被搜到，不用在群里反复问
+
 ## 许可
 
 Apache-2.0 © LingDaAi
