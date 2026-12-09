@@ -76,6 +76,18 @@ GET /dsh-skyport/api?summary=1
 
 只读；`POST` 一律 405。返回 `{ ok, generatedAt, headline, modules:{recorder,fuel,hangar}, tips[] }`。
 
+## 套件授权（0.2.0 起）
+
+空港会读本机的套件授权文件，并在面板标题下显示「档位 · 到期日」；未授权时明确写「按单包模式运行」，不把免费版说成已授权。
+
+- 授权文件默认在 `~/.dsh/ops/suite/license.json`，也可用 `LINGDA_SUITE_LICENSE` 指定。
+- 签名算法 Ed25519，公钥内置在 `assets/license-public.pem`；私钥只在签发方手里，不进包、不进仓库。
+- 绑定维度是本机安装号（`~/.dsh/ops/suite/install-id`，首次运行生成），不采集主机名、用户名。
+- 过期、换机、文件被改一个字符，都会落到 `expired / unbound / invalid`，并在提醒区给出一条可执行的续期提示。
+- Agent 可调用 `skyport_license` 查同一份状态；HTTP `GET /dsh-skyport/api?license=1` 只返回档位/席位/到期/安装号，不下发客户名与本机路径。
+
+授权只影响套件权益的说明与续期提示，不改变单包本身的行为：没有授权时，黑匣子、航油、机库、账本照常可用。
+
 ## 权限与兼容
 
 - 需要 Node ≥ 22.6，零运行时依赖，不发任何外部网络请求。

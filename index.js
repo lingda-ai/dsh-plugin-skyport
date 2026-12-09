@@ -11,7 +11,8 @@
  */
 import { collectSummary } from './lib/collect.js'
 import { createApi, handleRequest, API_PREFIX } from './lib/route.js'
-import { createSkyportTool } from './lib/tool.js'
+import { createSkyportTool, createSuiteLicenseTool } from './lib/tool.js'
+import { licenseStatus } from './lib/license.js'
 
 export const name = '@lingda-ai/dsh-plugin-skyport'
 export const inject = []
@@ -19,6 +20,13 @@ export const inject = []
 export function apply(ctx, config = {}) {
   const services = { replay: null, quota: null, vault: null }
   const now = config.now ?? (() => Date.now())
+  const license = () => licenseStatus({
+    licensePath: config.licensePath,
+    publicKeyPath: config.publicKeyPath,
+    publicKey: config.publicKey,
+    installIdPath: config.installIdPath,
+    now: now(),
+  })
 
   const bind = (serviceName, key) => {
     const take = (inner) => {
@@ -48,8 +56,8 @@ export function apply(ctx, config = {}) {
   bind('quota', 'quota')
   bind('vault', 'vault')
 
-  const collect = (at, lang) => collectSummary({ ...services, now: at, lang })
-  const api = createApi({ collect, now })
+  const collect = (at, lang) => collectSummary({ ...services, license: license(), now: at, lang })
+  const api = createApi({ collect, now, license })
   const route = {
     kind: 'prefix',
     path: API_PREFIX,
@@ -66,15 +74,22 @@ export function apply(ctx, config = {}) {
   }
 
   const tool = createSkyportTool({ collect })
+  const licenseTool = createSuiteLicenseTool({ license })
   if (typeof ctx.inject === 'function') {
     ctx.inject(['tools'], (inner) => {
       const registry = inner.tools ?? (typeof inner.get === 'function' ? inner.get('tools') : null)
-      if (registry && typeof registry.register === 'function') registry.register(tool)
+      if (!registry || typeof registry.register !== 'function') return
+      registry.register(tool)
+      registry.register(licenseTool)
     })
   }
 
   return {
     summary: () => collect(now()),
-    diagnostics: () => ({ installed: Object.entries(services).filter(([, value]) => value).map(([key]) => key) }),
+    license: () => license(),
+    diagnostics: () => ({
+      installed: Object.entries(services).filter(([, value]) => value).map(([key]) => key),
+      license: license().state,
+    }),
   }
 }
