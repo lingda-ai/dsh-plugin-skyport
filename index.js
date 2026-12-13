@@ -10,6 +10,7 @@
  * 这比"要求三件套都装"更符合真实使用：大多数人会先装一件。
  */
 import { collectSummary } from './lib/collect.js'
+import { rejectUntrusted } from './lib/admission.js'
 import { createApi, handleRequest, API_PREFIX } from './lib/route.js'
 import { createSkyportTool, createSuiteLicenseTool } from './lib/tool.js'
 import { licenseStatus } from './lib/license.js'
@@ -18,6 +19,7 @@ export const name = '@lingda-ai/dsh-plugin-skyport'
 export const inject = []
 
 export function apply(ctx, config = {}) {
+  let connection = null
   const services = { replay: null, quota: null, vault: null }
   const now = config.now ?? (() => Date.now())
   const license = () => licenseStatus({
@@ -61,12 +63,16 @@ export function apply(ctx, config = {}) {
   const route = {
     kind: 'prefix',
     path: API_PREFIX,
-    handler: (req, res) => handleRequest(api, req, res),
+    handler: (req, res) => {
+      if (rejectUntrusted(req, res, connection)) return
+      return handleRequest(api, req, res)
+    },
   }
 
   if (typeof ctx.inject === 'function') {
-    ctx.inject(['webServer'], (inner) => {
+    ctx.inject(['webServer', 'connection?'], (inner) => {
       const webServer = inner.webServer ?? (typeof inner.get === 'function' ? inner.get('webServer') : null)
+      connection = inner.connection ?? (typeof inner.get === 'function' ? inner.get('connection') : null)
       if (!webServer || typeof webServer.register !== 'function') return
       if (typeof inner.effect === 'function') inner.effect(() => webServer.register(route))
       else webServer.register(route)
