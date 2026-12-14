@@ -30,28 +30,31 @@ export function apply(ctx, config = {}) {
     now: now(),
   })
 
-  const bind = (serviceName, key) => {
-    const take = (inner) => {
-      try {
-        const value = inner[serviceName] ?? (typeof inner.get === 'function' ? inner.get(serviceName) : null)
-        if (value) services[key] = value
-      } catch {
-        /* 服务存在但取不到：按未安装处理，不让总览整体失败 */
-      }
-    }
-    if (typeof ctx.inject === 'function') {
-      try {
-        ctx.inject([serviceName], take)
-      } catch {
-        /* 服务不存在：保持未安装状态 */
-      }
-      return
-    }
+  // 0.3 的运行时 ctx.inject([...], cb) 只对“已存在”的服务生效，晚到的 webServer
+  // 不会触发回调，面板就会 404。改为直接监听服务注册事件，按名称晚绑定。
+  const watch = (serviceName, handler) => {
+    let last = null
     try {
-      take(ctx)
+      const current = typeof ctx.get === 'function' ? ctx.get(serviceName) : null
+      if (current) {
+        last = current
+        handler(current)
+      }
     } catch {
-      /* 老宿主：降级为未安装 */
+      /* 未声明依赖时 get 可能抛错：由下面的服务事件兜底 */
     }
+    if (typeof ctx.on === 'function') {
+      const off = ctx.on('internal/service', (changed, value) => {
+        if (changed !== serviceName || !value || value === last) return
+        last = value
+        handler(value)
+      })
+      if (typeof ctx.effect === 'function') ctx.effect(() => off)
+    }
+  }
+
+  const bind = (serviceName, key) => {
+    watch(serviceName, (value) => { services[key] = value })
   }
 
   bind('replay', 'replay')
@@ -69,26 +72,20 @@ export function apply(ctx, config = {}) {
     },
   }
 
-  if (typeof ctx.inject === 'function') {
-    ctx.inject(['webServer', 'connection?'], (inner) => {
-      const webServer = inner.webServer ?? (typeof inner.get === 'function' ? inner.get('webServer') : null)
-      connection = inner.connection ?? (typeof inner.get === 'function' ? inner.get('connection') : null)
-      if (!webServer || typeof webServer.register !== 'function') return
-      if (typeof inner.effect === 'function') inner.effect(() => webServer.register(route))
-      else webServer.register(route)
-    })
-  }
+  watch('connection', (value) => { connection = value })
+  watch('webServer', (webServer) => {
+    if (!webServer || typeof webServer.register !== 'function') return
+    const dispose = webServer.register(route)
+    if (typeof ctx.effect === 'function') ctx.effect(() => () => { try { dispose?.() } catch {} })
+  })
 
   const tool = createSkyportTool({ collect })
   const licenseTool = createSuiteLicenseTool({ license })
-  if (typeof ctx.inject === 'function') {
-    ctx.inject(['tools'], (inner) => {
-      const registry = inner.tools ?? (typeof inner.get === 'function' ? inner.get('tools') : null)
-      if (!registry || typeof registry.register !== 'function') return
-      registry.register(tool)
-      registry.register(licenseTool)
-    })
-  }
+  watch('tools', (registry) => {
+    if (!registry || typeof registry.register !== 'function') return
+    registry.register(tool)
+    registry.register(licenseTool)
+  })
 
   return {
     summary: () => collect(now()),
