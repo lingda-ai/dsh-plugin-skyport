@@ -1,5 +1,4 @@
-> **本仓已合仓至 [lingda-ai/skyport-kit](https://github.com/lingda-ai/skyport-kit)**（2026-11-30）。
-> 后续开发与发版在合仓进行；本仓保留历史与已发布版本，不再更新。
+> **本仓是 `@lingda-ai/dsh-plugin-skyport` 的源码主仓**（2026-12-18 起）。开发、Issue 与 PR、发版都在本仓进行；合仓 [lingda-ai/skyport-kit](https://github.com/lingda-ai/skyport-kit) 仅保留元包与旧快照。
 > **收录声明 / Listing statement**：本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 > This project authorizes DSH Plugin (https://dsh-plugin.org/) to list this repository and display its plugin information.
 > 分类 / Category：UI 与体验（`interface`）
@@ -17,7 +16,7 @@
 
 
 > 安装包：`@lingda-ai/dsh-plugin-skyport`
-> 发版归属：本仓是 npm 上 `@lingda-ai/dsh-plugin-skyport` 的归属仓库；日常开发与发版在合仓 [lingda-ai/skyport-kit](https://github.com/lingda-ai/skyport-kit/tree/main/packages/skyport) 进行，发版时自动同步到本仓。Issue 与 PR 请提到合仓。
+> 发版归属：本仓是 npm 上 `@lingda-ai/dsh-plugin-skyport` 的归属仓库，也是本包的源码主仓；开发、Issue 与 PR、发版都在本仓进行（2026-12-18 起，合仓仅保留元包与旧快照）。
 > 国内镜像：[Gitee](https://gitee.com/linzhengtong/dsh-plugin-skyport)（访问更快，内容与主干同源）
 
 
