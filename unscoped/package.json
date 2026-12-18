@@ -1,0 +1,72 @@
+{
+  "name": "dsh-plugin-skyport",
+  "version": "0.2.7",
+  "description": "无 scope 安装名：空港总览（依赖 @lingda-ai/dsh-plugin-skyport）。",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lingda-ai/dsh-plugin-skyport.git"
+  },
+  "homepage": "https://github.com/lingda-ai/dsh-plugin-skyport#readme",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "dashboard",
+    "observability",
+    "cost",
+    "backup",
+    "overview",
+    "license",
+    "alias"
+  ],
+  "engines": {
+    "node": ">=22.6",
+    "dsh": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-0 <0.2.4-0 || >=0.3.0-0 <0.3.1-0 || >=0.3.1-0 <0.4.0-0",
+      "dshReleases": {
+        "0.2.2-rc.5": "compatible",
+        "0.3.0-rc.1": "compatible",
+        "0.3.0-rc.2": "compatible",
+        "0.2.3-alpha.4": "compatible"
+      }
+    },
+    "catalog": {
+      "category": "interface",
+      "summary": {
+        "en": "Skyport is the suite dashboard: today's spend, budget left, whether config can roll back, and the licensed tier — no fake numbers when a module is missing.",
+        "zh": "空港总览：今天花了多少、本周期预算还剩多少、配置能不能退回，以及这台机器的套件授权档位与到期日，一屏看完。只读消费黑匣子/航油/机库的服务，没装的模块明确显示「未安装」，不编数。"
+      },
+      "capabilities": [
+        "dashboard",
+        "observability",
+        "cost-summary",
+        "suite-license",
+        "local-endpoint",
+        "dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "exports": {
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@lingda-ai/dsh-plugin-skyport": "^0.2.7"
+  }
+}
